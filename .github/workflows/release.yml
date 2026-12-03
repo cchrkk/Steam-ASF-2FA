@@ -24,7 +24,7 @@ env:
   DOTNET_NOLOGO: true
   PLUGIN_PROJECT: QrLoginApprover
   PLUGIN_NAME: SteamASF2FA
-  PLUGIN_TFM: net10.0
+  PLUGIN_TFM: net11.0
   APP_DIR: app-android
   APP_NAME: SteamASF2FA
 
@@ -79,7 +79,7 @@ jobs:
         if: steps.resolve.outputs.skip != 'true'
         uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Setup Java
         if: steps.resolve.outputs.skip != 'true'
