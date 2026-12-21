@@ -30,9 +30,11 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: Download latest ASF (generic) as build reference
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag=$(curl -fsSL https://api.github.com/repos/JustArchiNET/ArchiSteamFarm/releases/latest | jq -r .tag_name)
+          tag=$(gh api repos/JustArchiNET/ArchiSteamFarm/releases/latest --jq .tag_name)
           echo "Building against ASF $tag"
           curl -fsSL -o asf.zip "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/${tag}/ASF-generic.zip"
           mkdir -p asf

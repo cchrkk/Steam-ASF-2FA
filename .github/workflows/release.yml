@@ -47,10 +47,11 @@ jobs:
         id: resolve
         env:
           DISPATCH_VERSION: ${{ github.event.inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
-          asf=$(curl -fsSL https://api.github.com/repos/JustArchiNET/ArchiSteamFarm/releases/latest | jq -r .tag_name)
+          asf=$(gh api repos/JustArchiNET/ArchiSteamFarm/releases/latest --jq .tag_name)
           skip=false
 
           if [ -n "${DISPATCH_VERSION:-}" ]; then
